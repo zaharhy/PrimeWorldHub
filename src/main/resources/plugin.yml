@@ -1,0 +1,13 @@
+name: PrimeWorldHub
+version: 1.0.0
+main: com.primeworld.hub.PrimeWorldHub
+api-version: 1.16
+author: PRIMEWORLD
+commands:
+  hub:
+    description: Teleport to the PRIMEWORLD hub
+    usage: /hub [create|set|reload]
+permissions:
+  primeworldhub.admin:
+    description: Allows hub administration commands
+    default: op
