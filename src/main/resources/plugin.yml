@@ -11,3 +11,6 @@ permissions:
   primeworldhub.admin:
     description: Allows hub administration commands
     default: op
+  primeworldhub.build:
+    description: Allows building and breaking blocks in the hub
+    default: op
