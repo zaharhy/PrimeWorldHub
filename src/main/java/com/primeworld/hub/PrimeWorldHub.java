@@ -36,14 +36,14 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
         saveDefaultConfig();
         loadHubLocation();
         Bukkit.getPluginManager().registerEvents(this, this);
-        getLogger().info("PrimeWorldHub enabled.");
+        getLogger().info("Плагин PrimeWorldHub успешно включён.");
     }
 
     private void loadHubLocation() {
         if (!getConfig().contains("hub.world")) return;
         World world = Bukkit.getWorld(getConfig().getString("hub.world", "hub"));
         if (world == null) {
-            getLogger().warning("Hub world is not loaded. Use /hub create or /hub set.");
+            getLogger().warning("Мир хаба не загружен. Используйте /hub create или /hub set.");
             return;
         }
         hubLocation = new Location(world,
@@ -97,55 +97,55 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!command.getName().equalsIgnoreCase("hub")) return false;
         if (!(sender instanceof Player)) {
-            sender.sendMessage("This command can only be used by a player.");
+            sender.sendMessage("Эту команду может использовать только игрок.");
             return true;
         }
         Player player = (Player) sender;
         if (args.length > 0) {
             if (!player.hasPermission("primeworldhub.admin")) {
-                player.sendMessage(color("&cНедостатньо прав."));
+                player.sendMessage(color("&cНедостаточно прав."));
                 return true;
             }
             if (args[0].equalsIgnoreCase("create")) {
                 World world = Bukkit.getWorld("hub");
                 if (world == null) world = Bukkit.createWorld(new WorldCreator("hub").environment(World.Environment.NORMAL));
                 if (world == null) {
-                    player.sendMessage(color("&cНе вдалося створити світ hub."));
+                    player.sendMessage(color("&cНе удалось создать мир hub."));
                     return true;
                 }
                 Location spawn = world.getSpawnLocation();
                 saveHubLocation(spawn);
                 player.teleport(spawn);
-                player.sendMessage(color("&aСвіт hub створено, точку появи встановлено."));
+                player.sendMessage(color("&aМир hub создан, точка появления установлена."));
                 return true;
             }
             if (args[0].equalsIgnoreCase("set")) {
                 saveHubLocation(player.getLocation());
-                player.sendMessage(color("&aТочку хабу збережено."));
+                player.sendMessage(color("&aТочка хаба сохранена."));
                 return true;
             }
             if (args[0].equalsIgnoreCase("reload")) {
                 reloadConfig();
                 loadHubLocation();
-                player.sendMessage(color("&aНалаштування PrimeWorldHub перезавантажено."));
+                player.sendMessage(color("&aНастройки PrimeWorldHub перезагружены."));
                 return true;
             }
-            player.sendMessage(color("&eВикористання: /hub, /hub create, /hub set, /hub reload"));
+            player.sendMessage(color("&eИспользование: /hub, /hub create, /hub set, /hub reload"));
             return true;
         }
 
         if (hubLocation == null || hubLocation.getWorld() == null) {
-            player.sendMessage(color("&cХаб ще не налаштований. Адмін має виконати /hub create або /hub set."));
+            player.sendMessage(color("&cХаб ещё не настроен. Администратор должен выполнить /hub create или /hub set."));
             return true;
         }
         if (isInCombat(player)) {
             respawnAtHub.add(player.getUniqueId());
-            player.sendMessage(color("&cТи використав /hub під час PvP! Смерть буде на місці бою."));
+            player.sendMessage(color("&cНельзя сбежать из PvP! Вы погибнете на месте боя, а затем возродитесь в хабе."));
             player.setHealth(0.0);
             return true;
         }
         player.teleport(hubLocation);
-        player.sendMessage(color("&dТи телепортований у хаб."));
+        player.sendMessage(color("&dВы телепортированы в хаб."));
         return true;
     }
 
