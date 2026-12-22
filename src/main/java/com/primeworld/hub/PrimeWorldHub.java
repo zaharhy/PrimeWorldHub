@@ -151,12 +151,18 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onHubBlockBreak(BlockBreakEvent event) {
-        if (isHubWorld(event.getBlock().getWorld())) event.setCancelled(true);
+        if (isHubWorld(event.getBlock().getWorld())
+                && !event.getPlayer().hasPermission("primeworldhub.build")) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onHubBlockPlace(BlockPlaceEvent event) {
-        if (isHubWorld(event.getBlock().getWorld())) event.setCancelled(true);
+        if (isHubWorld(event.getBlock().getWorld())
+                && !event.getPlayer().hasPermission("primeworldhub.build")) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
