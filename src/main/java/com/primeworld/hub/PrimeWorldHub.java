@@ -22,6 +22,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.persistence.PersistentDataType;
@@ -243,6 +244,31 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
         long until = System.currentTimeMillis() + getConfig().getInt("combat-seconds", 15) * 1000L;
         combatUntil.put(victim.getUniqueId(), until);
         combatUntil.put(attacker.getUniqueId(), until);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onHubCommand(PlayerCommandPreprocessEvent event) {
+        Player player = event.getPlayer();
+        if (!isHubWorld(player.getWorld())) return;
+
+        String message = event.getMessage().trim().toLowerCase();
+        String commandLabel = message.startsWith("/") ? message.substring(1).split("\\s+")[0] : message;
+        int namespace = commandLabel.indexOf(':');
+        if (namespace >= 0) commandLabel = commandLabel.substring(namespace + 1);
+
+        // AuthMe commands must remain available before and after authentication.
+        if (commandLabel.equals("login") || commandLabel.equals("l") || commandLabel.equals("log")
+                || commandLabel.equals("register") || commandLabel.equals("reg")
+                || commandLabel.equals("email") || commandLabel.equals("captcha")
+                || commandLabel.equals("2fa") || commandLabel.equals("totp")) {
+            return;
+        }
+
+        // Only operators may use /spawn in the hub.
+        if (commandLabel.equals("spawn") && player.isOp()) return;
+
+        event.setCancelled(true);
+        player.sendMessage(color("&cЭта команда недоступна в хабе."));
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
