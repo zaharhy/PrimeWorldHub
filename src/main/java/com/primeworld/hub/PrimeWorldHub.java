@@ -246,7 +246,7 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
         combatUntil.put(attacker.getUniqueId(), until);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     public void onHubCommand(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();
         if (!isHubWorld(player.getWorld())) return;
@@ -261,6 +261,8 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
                 || commandLabel.equals("register") || commandLabel.equals("reg")
                 || commandLabel.equals("email") || commandLabel.equals("captcha")
                 || commandLabel.equals("2fa") || commandLabel.equals("totp")) {
+            // Explicitly un-cancel AuthMe commands if another hub restriction cancelled them earlier.
+            event.setCancelled(false);
             return;
         }
 
