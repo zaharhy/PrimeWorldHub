@@ -251,6 +251,9 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
         Player player = event.getPlayer();
         if (!isHubWorld(player.getWorld())) return;
 
+        // Operators have unrestricted command access in the hub.
+        if (player.isOp()) return;
+
         String message = event.getMessage().trim().toLowerCase();
         String commandLabel = message.startsWith("/") ? message.substring(1).split("\\s+")[0] : message;
         int namespace = commandLabel.indexOf(':');
