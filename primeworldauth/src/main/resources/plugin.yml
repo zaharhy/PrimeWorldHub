@@ -1,0 +1,7 @@
+name: PrimeWorldAuth
+version: 1.0.0
+main: com.primeworld.auth.PrimeWorldAuth
+api-version: 1.16
+author: PRIMEWORLD
+depend: [AuthMe, PrimeWorldHub]
+description: Holds unauthenticated players in the air and sends them to the saved hub after AuthMe login.
