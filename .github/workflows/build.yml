@@ -20,3 +20,4 @@ jobs:
         with:
           name: PrimeWorldHub
           path: target/PrimeWorldHub.jar
+# Rebuild after the PrimeWorldHub command-allowlist fix.
