@@ -35,6 +35,9 @@ public final class PrimeWorldHub extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         loadHubLocation();
+        // Multiverse may finish loading worlds after this plugin enables.
+        // Retry once the server has completed its startup sequence.
+        Bukkit.getScheduler().runTaskLater(this, this::loadHubLocation, 40L);
         Bukkit.getPluginManager().registerEvents(this, this);
         getLogger().info("Плагин PrimeWorldHub успешно включён.");
     }
